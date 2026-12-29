@@ -45,9 +45,9 @@ Supports both standard U-Net training using the Mean Squared Error (MSE) loss an
 
 **Description:**
 
-Trains the pretrained U-Net model using Smooth L1 (Huber) loss together with an additional Power Spectral Density (PSD) loss.
+Experimental script that trains the U-Net with Smooth L1 (Huber) loss and an additional Power Spectral Density (PSD) loss. It was not used for the reported results.
 
-The model is initialized from the pretrained U-Net weights trained with MSE.
+The reported U-Net-PSD model was initialized from the pretrained U-Net weights and fine-tuned with MSE + PSD loss.
 
 ---
 
