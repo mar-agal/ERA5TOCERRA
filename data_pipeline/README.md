@@ -16,7 +16,7 @@
 This notebook serves as the entry point for the data pipeline, handling the transition from raw climate data to processed inputs.
 
 - **Data Acquisition:** Automates the download of GRIB files from the Copernicus Climate Data Store (CDS) API:
-    - **ERA5 variables:** 2m temperature ($t2m$), zonal wind ($u$), meridional wind ($v$), geopotential ($z$) at 850hPa, and dewpoint temperature ($2d$).
+    - **ERA5 variables:** 2m temperature ($t2m$), 10m zonal wind ($u10$), 10m meridional wind ($v10$), temperature at 850hPa ($t850$), and 2m dewpoint temperature ($d2m$).
     - **CERRA variables:** 2m temperature ($t2m$), orography ($orog$), and land-sea mask ($lsm$).
 - **Data Transformation:** Converts downloaded GRIB files into NetCDF format and structures them into (B, C, W, H) tensors, where:
     - **B (Batch):** Temporal/batch dimension.
@@ -28,11 +28,11 @@ This notebook serves as the entry point for the data pipeline, handling the tran
 To ensure spatial consistency for the model, all data is mapped to a regular Lat/Lon grid defined in `config/cyl_greece.txt` (256×256 pixels):
 
 - **Target Grid Configuration:**
-    - **Start:** Lat 17.0, Lon 33.0.
-    - **End:** Lat 29.75, Lon 45.75.
+    - **Start:** Lat 33.0, Lon 17.0.
+    - **End:** Lat 45.75, Lon 29.75.
     - **Coordinate Calculation:** 
-        - Lat: $17.0 + (255 \times 0.05) = 29.75$
-        - Lon: $33.0 + (255 \times 0.05) = 45.75$
+        - Lat: $33.0 + (255 \times 0.05) = 45.75$
+        - Lon: $17.0 + (255 \times 0.05) = 29.75$
 - **Super-resolution Ratio:** The super-resolution ratio between ERA-5 and CERRA is 52×52 to 256×256, which is an upscaling factor of approximately **x4.9**.
 ### `data_pipeline/config.yaml`
 
@@ -48,5 +48,4 @@ Temporal data partitioning script that organizes files into:
 
 ### `data_pipeline/extract_stats.py`
 
-Statistical processing engine that computes global statistics (mean, std, min, max, median) across the training dataset using Dask/PyTorch. 
-
+Statistical processing engine that computes global statistics (mean, std, min, max, median) across the training dataset using Dask/PyTorch.
