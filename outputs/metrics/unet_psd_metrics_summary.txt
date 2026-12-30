@@ -1,7 +1,7 @@
 [UNET_PSD Test Evaluation Summary]
-Global_MAE: 0.635306
-Global_MSE: 0.756075
-Global_RMSE: 0.869526
-Global_BIAS: 0.036498
-Global_SSIM: 0.974886
-Global_PSNR: 38.553062
+Global_MAE: 0.656248
+Global_MSE: 0.802772
+Global_RMSE: 0.895975
+Global_BIAS: 0.049533
+Global_SSIM: 0.973274
+Global_PSNR: 38.286419
