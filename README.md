@@ -16,6 +16,22 @@
 
 ---
 
+# Results
+
+Test year 2021, 2-m air temperature, compared with CERRA.
+
+| Model | RMSE (K) | MAE (K) | PSNR (dB) | SSIM | Small-scale spectral power (1 = CERRA) |
+|---|---|---|---|---|---|
+| Bilinear interpolation | 1.628 | 1.131 | 33.18 | 0.880 | - |
+| U-Net (MSE) | **0.871** | **0.636** | **38.54** | **0.975** | 0.80 |
+| U-Net (MSE + PSD) | 0.896 | 0.656 | 38.29 | 0.973 | **0.90** |
+
+- The U-Net reduces the RMSE by 47% compared with bilinear interpolation.
+- Fine-tuning with the PSD loss recovers more fine-scale variability, at the cost of a 3% higher RMSE than the U-Net.
+- The PSD checkpoint (epoch 39) was selected on the validation year (2020), among checkpoints saved after the PSD weight had reached its final value.
+
+---
+
 # Installation
 
 
@@ -41,13 +57,20 @@ Main training script used in this project.
 Supports both standard U-Net training using the Mean Squared Error (MSE) loss and training with an additional Power Spectral Density (PSD) loss. The desired training mode can be selected through the configuration parameters.
 
 ---
+## train_unet_mse_psd.py
+
+**Description:**
+
+Fine-tunes the pretrained U-Net with MSE loss and an additional Power Spectral Density (PSD) loss. This script produced the reported U-Net-PSD results. Settings are in `config_psd.yaml`.
+
+It saves a checkpoint every 10 epochs instead of only the one with the lowest validation loss. The PSD weight starts from 0, so the loss of the first epochs is not comparable with that of the later ones.
+
+---
 ## train_unet_psd.py
 
 **Description:**
 
 Experimental script that trains the U-Net with Smooth L1 (Huber) loss and an additional Power Spectral Density (PSD) loss. It was not used for the reported results.
-
-The reported U-Net-PSD model was initialized from the pretrained U-Net weights and fine-tuned with MSE + PSD loss.
 
 ---
 
@@ -221,3 +244,9 @@ The experiments were conducted using Kaggle Notebooks with:
 - PyTorch
 - PyTorch Lightning
 - NVIDIA Tesla T4 GPU
+
+---
+
+# Acknowledgements
+
+The PSD loss is adapted from [PSD-Downscaling](https://github.com/CarloSaccardi/PSD-Downscaling) by Carlo Saccardi.
